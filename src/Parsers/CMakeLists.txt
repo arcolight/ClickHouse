@@ -43,7 +43,7 @@ add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/Lexer.wasm
     COMMAND ${CMAKE_CXX_COMPILER}
     -Os -fno-exceptions -fno-rtti -DLEXER_STANDALONE_BUILD --target=wasm32 -flto -nostdlib
-    -I${CMAKE_SOURCE_DIR}/src
+    -I${CLICKHOUSE_TOP_DIR}/src
     -Wl,--no-entry -Wl,--export-all
     ${CMAKE_CURRENT_SOURCE_DIR}/Lexer.cpp
     -o ${CMAKE_CURRENT_BINARY_DIR}/Lexer.wasm

@@ -139,7 +139,7 @@ macro(disable_dummy_launchers_if_needed)
 
         set(USING_DUMMY_LAUNCHERS 0)
 
-        include(${CMAKE_SOURCE_DIR}/cmake/tools.cmake) # include to set the real launchers for all tools
+        include(${CLICKHOUSE_TOP_DIR}/cmake/tools.cmake) # include to set the real launchers for all tools
     endif()
 endmacro()
 
@@ -151,15 +151,15 @@ macro(enable_dummy_launchers_if_needed)
         set(ORIGINAL_CMAKE_C_LINKER_LAUNCHER ${CMAKE_C_LINKER_LAUNCHER})
         set(ORIGINAL_LINKER_NAME ${LINKER_NAME})
 
-        set(CMAKE_CXX_COMPILER_LAUNCHER "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
-        set(CMAKE_C_COMPILER_LAUNCHER "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
-        set(CMAKE_CXX_LINKER_LAUNCHER "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
-        set(CMAKE_C_LINKER_LAUNCHER "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
-        set(LINKER_NAME "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
+        set(CMAKE_CXX_COMPILER_LAUNCHER "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
+        set(CMAKE_C_COMPILER_LAUNCHER "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
+        set(CMAKE_CXX_LINKER_LAUNCHER "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
+        set(CMAKE_C_LINKER_LAUNCHER "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
+        set(LINKER_NAME "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
 
         set(USING_DUMMY_LAUNCHERS 1)
 
-        include(${CMAKE_SOURCE_DIR}/cmake/tools.cmake) # include to set the dummy launchers for all tools
+        include(${CLICKHOUSE_TOP_DIR}/cmake/tools.cmake) # include to set the dummy launchers for all tools
     endif()
 endmacro()
 # --------------------------------------------------------------------------------------------------

@@ -16,6 +16,8 @@ else()
     set(RECONFIGURE_MESSAGE_LEVEL WARNING)
 endif()
 
+set(CLICKHOUSE_TOP_DIR "${CMAKE_CURRENT_SOURCE_DIR}")
+
 include (cmake/arch.cmake)
 include (cmake/target.cmake)
 include (cmake/tools.cmake)
@@ -631,7 +633,7 @@ if (FUZZER)
             endif()
         endif()
     endforeach()
-    add_custom_command(TARGET fuzzers POST_BUILD COMMAND SRC=${CMAKE_SOURCE_DIR} BIN=${CMAKE_BINARY_DIR} OUT=${CMAKE_BINARY_DIR}/programs ${CMAKE_SOURCE_DIR}/tests/fuzz/build.sh VERBATIM)
+    add_custom_command(TARGET fuzzers POST_BUILD COMMAND SRC=${CLICKHOUSE_TOP_DIR} BIN=${CMAKE_BINARY_DIR} OUT=${CMAKE_BINARY_DIR}/programs ${CLICKHOUSE_TOP_DIR}/tests/fuzz/build.sh VERBATIM)
 endif()
 
 include (cmake/sanitize_targets.cmake)

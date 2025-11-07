@@ -1,4 +1,4 @@
-set(FASTPFOR_LIBRARY_DIR "${CMAKE_SOURCE_DIR}/contrib/FastPFOR")
+set(FASTPFOR_LIBRARY_DIR "${CLICKHOUSE_TOP_DIR}/contrib/FastPFOR")
 
 set (SRCS
     "${FASTPFOR_LIBRARY_DIR}/src/bitpacking.cpp"

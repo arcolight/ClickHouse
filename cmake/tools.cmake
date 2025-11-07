@@ -30,7 +30,7 @@ endif ()
 
 macro(ch_find_program var)
     if (USING_DUMMY_LAUNCHERS)
-        set(${var} "${CMAKE_SOURCE_DIR}/cmake/dummy_compiler_linker.sh")
+        set(${var} "${CLICKHOUSE_TOP_DIR}/cmake/dummy_compiler_linker.sh")
     else()
         unset(${var})
         find_program(${var} ${ARGN})
